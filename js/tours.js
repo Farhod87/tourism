@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const langMenu = document.getElementById('langMenu');
   const langDropdown = document.getElementById('langDropdown');
 
-  if (langBtn && langMenu) {
+  if (langBtn && langMenu && langDropdown) {
     langBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       langDropdown.classList.toggle('open');
@@ -42,8 +42,14 @@ document.addEventListener('DOMContentLoaded', () => {
         pagePath = currentPath.split('/uzb/')[1]; 
       } else {
         // Если мы в корне (русская версия)
-        siteRoot = '';
-        pagePath = currentPath.replace(/^\//, ''); // Убираем первый слеш, получаем: pages/blog.html или index.html
+        // Если мы в корне (русская версия)
+  const projectRoot = '/bukharapulse';
+
+  siteRoot = currentPath.startsWith(projectRoot)
+    ? projectRoot
+    : '';
+
+  pagePath = currentPath.slice(siteRoot.length).replace(/^\//, '');
       }
 
       // Если мы на главной странице (путь пустой или просто index.html), 
@@ -70,22 +76,24 @@ document.addEventListener('DOMContentLoaded', () => {
       window.location.href = newUrl;
     });
   });
-});
 
-/* ---------- MOBILE MENU ---------- */
+  /* ---------- MOBILE MENU ---------- */
 const burgerBtn = document.getElementById('burgerBtn');
 const mobileMenu = document.getElementById('mobileMenu');
-burgerBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  mobileMenu.classList.toggle('open');
-});
-document.addEventListener('click', (e) => {
-  if (!mobileMenu.contains(e.target) && !burgerBtn.contains(e.target)) {
-    mobileMenu.classList.remove('open');
-  }
-});
 
+if (burgerBtn && mobileMenu) {
+  burgerBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    mobileMenu.classList.toggle('open');
+  });
 
+  document.addEventListener('click', (e) => {
+    if (!mobileMenu.contains(e.target) && !burgerBtn.contains(e.target)) {
+      mobileMenu.classList.remove('open');
+    }
+  });
+}
+});
 
   let galleryImages = []; // Здесь будут храниться ссылки
   let currentImageIndex = 0;
@@ -95,6 +103,7 @@ document.addEventListener('click', (e) => {
 
   // Функция открытия
   function openLightbox(element) {
+    if (!lightbox || !lightboxImg) return;
     // 1. Находим все картинки на странице внутри галереи
     const allImgs = document.querySelectorAll('.gallery-grid img');
     
@@ -116,6 +125,7 @@ document.addEventListener('click', (e) => {
 
   // Функция закрытия
   function closeLightbox() {
+    if (!lightbox) return;
     lightbox.classList.remove('active');
     document.body.style.overflow = '';
   }
@@ -136,15 +146,16 @@ document.addEventListener('click', (e) => {
   }
 
   // Закрытие по клику на фон
-  lightbox.addEventListener('click', function(e) {
-    if (e.target === lightbox) {
-      closeLightbox();
-    }
-  });
-
-  // Закрытие по Esc
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-      closeLightbox();
-    }
-  });
+  if (lightbox && lightboxImg) {
+    lightbox.addEventListener('click', function(e) {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        closeLightbox();
+      }
+    });
+  }
