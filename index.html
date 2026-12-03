@@ -65,12 +65,16 @@
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#">Главная</a>
-      <a href="#">Выездной туризм</a>
-      <a href="#">Въездной туризм</a>
-      <a href="#">Отели</a>
-      <a href="#">Блог</a>
-      <a href="#">О нас</a>
+      <div class="mobile-lang" style="display:flex; gap:10px; padding:14px 0; border-bottom:1px solid var(--line);">
+        <button onclick="changeLang('ru')" style="font-weight:600; color:var(--ink);">RU</button>
+        <button onclick="changeLang('en')" style="font-weight:600; color:var(--muted);">EN</button>
+        <button onclick="changeLang('uz')" style="font-weight:600; color:var(--muted);">UZ</button>
+      </div>
+      <a href="index.html">Главная</a>
+      <a href="./pages/tours.html">Туры</a>
+      <a href="./pages/hotels.html">Отели</a>
+      <a href="./pages/blog.html">Блог</a>
+      <a href="./pages/about.html">О нас</a>
       <a href="#" style="background:var(--ink); color:var(--cream); border-radius:999px; text-align:center; padding:14px; margin-top:12px; border:none;">Забронировать</a>
     </div>
   </header>
