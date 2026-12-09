@@ -607,9 +607,38 @@ img { max-width: 100%; display: block; }
   to { transform: scaleX(1); }
 }
 
+
 /* ============================================
    АДАПТИВНОСТЬ (МОБИЛЬНЫЕ)
 ============================================ */
+@media (max-width: 1030px) {
+  .lang-uz .nav,
+  .lang-uz .header-cta {
+    display: none !important;
+  }
+
+  .lang-uz .burger {
+    display: flex !important;
+  }
+
+  .lang-uz .header-wrap { top: 10px; padding: 0 10px; }
+  .lang-uz .header { padding: 10px 16px; }
+
+  .lang-uz .mobile-menu {
+    top: 70px;
+    right: 10px;
+  }
+
+  .lang-uz .slide-content {
+    left: 24px;
+    right: 24px;
+    bottom: 90px;
+  }
+  .lang-uz .nav-arrow { width: 44px; height: 44px; }
+  .lang-uz .nav-arrow.prev { left: 16px; }
+  .lang-uz .nav-arrow.next { right: 16px; }
+}
+
 @media (max-width: 900px) {
   /* Скрываем десктопное меню и показываем бургер */
   .nav, .header-cta { display: none !important; }
@@ -683,7 +712,7 @@ img { max-width: 100%; display: block; }
   }
   
   .logo-text .name {
-    font-size: 15px; /* Текст "BukharaPulse" чуть меньше */
+    font-size: 15px;
     letter-spacing: 0.1em;
   }
 

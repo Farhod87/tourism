@@ -331,6 +331,34 @@ img { max-width: 100%; display: block; }
   color: var(--cream);
 }
 
+@media (max-width: 1030px) {
+  .lang-uz .nav,
+  .lang-uz .header-cta {
+    display: none !important;
+  }
+
+  .lang-uz .burger {
+    display: flex !important;
+  }
+
+  .lang-uz .header-wrap { top: 10px; padding: 0 10px; }
+  .lang-uz .header { padding: 10px 16px; }
+
+  .lang-uz .mobile-menu {
+    top: 70px;
+    right: 10px;
+  }
+
+  .lang-uz .slide-content {
+    left: 24px;
+    right: 24px;
+    bottom: 90px;
+  }
+  .lang-uz .nav-arrow { width: 44px; height: 44px; }
+  .lang-uz .nav-arrow.prev { left: 16px; }
+  .lang-uz .nav-arrow.next { right: 16px; }
+}
+
 @media (max-width: 915px) {
   .lang-menu {
     min-width: 90px;
@@ -381,6 +409,151 @@ img { max-width: 100%; display: block; }
   }
 }
 
+@media (max-width: 900px) {
+  /* Скрываем десктопное меню и показываем бургер */
+  .nav, .header-cta { display: none !important; }
+  .burger { display: flex !important; }
+
+  /* Настройки шапки для мобильных */
+  .header-wrap { top: 10px; padding: 0 10px; }
+  .header { padding: 10px 16px; }
+
+  /* Позиционирование меню */
+  .mobile-menu {
+    top: 70px;
+    right: 10px; /* Чуть ближе к краю */
+  }
+
+  /* Настройки слайдера */
+  .slide-content {
+    left: 24px;
+    right: 24px;
+    bottom: 90px;
+  }
+  .nav-arrow { width: 44px; height: 44px; }
+  .nav-arrow.prev { left: 16px; }
+  .nav-arrow.next { right: 16px; }
+}
+
+@media (max-width: 600px) {
+  .slide-content { left: 20px; right: 20px; bottom: 90px; }
+  .slide-title { margin-bottom: 24px; font-size: 40px; }
+
+  .btn-light, .btn-ghost { padding: 12px 20px; font-size: 12px; }
+  .btn-ghost .play-icon { width: 26px; height: 26px; }
+
+  .slider-progress { padding: 10px 16px; gap: 12px; }
+  .progress-dots button { width: 16px; }
+  .progress-dots button.active { width: 36px; }
+}
+
+@media (max-width: 400px) {
+  .mobile-menu {
+    width: 240px; /* Делаем меню чуть уже */
+    right: 10px;  /* Прижимаем ближе к краю */
+    top: 60px;    /* Поднимаем чуть выше (так как шапка стала тоньше) */
+    padding: 18px; /* Уменьшаем внутренние отступы */
+  }
+
+  .mobile-menu a {
+    padding: 12px 0; /* Уменьшаем высоту пунктов меню */
+    font-size: 14px; /* Чуть уменьшаем шрифт */
+  }
+  
+  /* Кнопка "Забронировать" внутри меню */
+  .mobile-menu a:last-child {
+    padding: 12px;
+    margin-top: 10px;
+  }
+  /* Уменьшаем отступы в шапке */
+  .header-wrap {
+    top: 10px;
+    padding: 0 10px;
+  }
+  
+  .header {
+    padding: 8px 12px; /* Делаем шапку чуть тоньше */
+  }
+
+  /* Уменьшаем логотип */
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .logo-text .name {
+    font-size: 15px;
+    letter-spacing: 0.1em;
+  }
+
+  /* Уменьшаем кнопку языка (если она видна) и бургер */
+  .lang-current {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .burger {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Чуть уменьшаем заголовки на главной */
+  .slide-title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 360px) {
+
+  .mobile-menu {
+    width: 220px; /* Еще чуть уже для самых маленьких */
+    right: 8px;
+    top: 55px;
+    padding: 16px;
+  }
+
+  .mobile-menu a {
+    padding: 10px 0; 
+    font-size: 13px; 
+  }
+
+  .mobile-menu a:last-child {
+    padding: 10px;
+  }
+  /* Уменьшаем логотип */
+  .logo-mark {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .logo-text .name {
+    font-size: 13px; 
+    letter-spacing: 0.05em;
+  }
+
+  /* Уменьшаем кнопку-бургер */
+  .burger {
+    width: 32px;
+    height: 32px;
+    padding: 0; /* Убираем лишние отступы внутри */
+  }
+  
+  /* Уменьшаем саму иконку (полоски) внутри кнопки */
+  .burger svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Уменьшаем отступы внутри шапки */
+  .header {
+    padding: 6px 10px;
+    gap: 8px; 
+  }
+  
+  .header-wrap {
+    padding: 0 8px;
+  }
+}
  /* ============================================
        ВЕРХНЯЯ ЧАСТЬ: ГАЛЕРЕЯ И ЗАГОЛОВОК
     ============================================ */
